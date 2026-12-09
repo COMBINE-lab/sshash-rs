@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-09
+
+### Fixed
+
+- `encode_sequences_parallel` no longer truncates the input string count to
+  `u32` (#21). With 2^32 or more input sequences, the cast wrapped and the
+  sequences past `len mod 2^32` were silently left out of the SPSS. Indices
+  built from fewer sequences are unchanged, as are saved index formats.
+
 ## [0.8.2] - 2026-11-18
 
 ### Fixed
